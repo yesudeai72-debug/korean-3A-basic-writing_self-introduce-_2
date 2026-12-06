@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개 글쓰기 – 기초 단계</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f6f4ef; --card:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#e3e0d8;
+    --accent:#2f6f5e; --accent-soft:#e3efe9; --warn:#c2410c; --warn-soft:#fdeee6; --ok:#15803d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:18px;line-height:1.7;word-break:keep-all}
+  header{max-width:860px;margin:0 auto;padding:28px 20px 8px}
+  h1{font-size:1.5rem;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:.95rem;margin:0}
+  /* 진행 단계 */
+  .steps{display:flex;gap:6px;margin:20px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+  .steps button{border:1px solid var(--line);background:#fff;color:var(--muted);
+    border-radius:999px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+  .steps button.done{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+  .steps button.current{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .steps button:disabled{cursor:not-allowed;opacity:.55}
+  main{max-width:860px;margin:0 auto;padding:12px 20px 60px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+  h2{font-size:1.25rem;margin:0 0 6px}
+  .guide{color:var(--muted);margin:0 0 22px;font-size:.95rem}
+  /* 1단계 */
+  .q{margin:0 0 20px}
+  .q label{display:block;font-weight:600;margin-bottom:6px}
+  .q input[type=text]{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);
+    border-radius:10px;background:#fcfbf8}
+  .q input:focus, .blank:focus, textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .mine{font-size:.85rem;color:var(--accent);margin:2px 0 6px}
+  /* 빈칸 */
+  .line{margin:4px 0}
+  .alt{color:var(--muted);font-size:.85rem;margin:6px 0 2px}
+  .blank{font:inherit;font-size:1rem;border:none;border-bottom:2px solid #b9b4a8;background:#fbfaf5;
+    padding:0 6px;margin:0 2px;width:6em;text-align:center;border-radius:4px 4px 0 0}
+  .blank.target{border-bottom-color:var(--accent);background:var(--accent-soft)}
+  .missing{background:var(--warn-soft)!important;border-bottom-color:var(--warn)!important}
+  .wrong{background:var(--warn-soft)!important;border-bottom-color:var(--warn)!important}
+  .right{border-bottom-color:var(--ok)!important}
+  .hint{display:inline-block;font-size:.75rem;color:var(--warn);margin-left:2px}
+  .para{line-height:2.6}
+  .legend{font-size:.85rem;color:var(--muted);margin:-10px 0 18px}
+  .legend span{display:inline-block;width:2.2em;height:.9em;background:var(--accent-soft);
+    border-bottom:2px solid var(--accent);vertical-align:middle;margin-right:4px}
+  /* 5단계 */
+  textarea{width:100%;min-height:300px;padding:14px;font:inherit;line-height:1.8;
+    border:1px solid var(--line);border-radius:12px;background:#fcfbf8;resize:vertical}
+  .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.9rem;color:var(--muted);margin-top:8px}
+  .check li{list-style:none}
+  .check{padding:0;margin:12px 0 0;font-size:.9rem}
+  .check .ok{color:var(--ok)} .check .no{color:var(--muted)}
+  details.ref{margin:0 0 18px;border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:#fcfbf8}
+  details.ref summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:.95rem}
+  details.ref ul{margin:8px 0 0;padding-left:1.2em;font-size:.95rem}
+  details.ref p{font-size:.95rem;margin:8px 0 0}
+  /* 하단 */
+  .msg{min-height:1.6em;margin:18px 0 0;font-size:.95rem}
+  .msg.err{color:var(--warn)} .msg.good{color:var(--ok)}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+  .btn{font:inherit;font-size:1rem;border-radius:10px;padding:10px 20px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .final{white-space:pre-wrap;background:#fcfbf8;border:1px solid var(--line);border-radius:12px;padding:20px;line-height:1.9}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .submit-box{margin-top:20px;padding:16px;border-radius:12px;background:var(--accent-soft)}
+  .submit-box label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .submit-row{display:flex;gap:10px;flex-wrap:wrap}
+  .submit-row input{flex:1;min-width:180px;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:10px}
+  .sub-state{margin:8px 0 0;font-size:.9rem;color:var(--accent)}
+  footer{max-width:860px;margin:0 auto;padding:0 20px 30px;text-align:right}
+  footer button{background:none;border:none;color:var(--muted);font:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline}
+  @media (max-width:600px){ body{font-size:16px} .card{padding:20px} }
+  @media print{
+    header,.steps,.nav,.actions,footer,.msg{display:none!important}
+    body{background:#fff} .card{border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>자기소개 글쓰기</h1>
+  <p class="sub">기초 단계 · 한 단계를 마쳐야 다음 단계로 넘어갈 수 있어요.</p>
+  <ol class="steps" id="steps"></ol>
+</header>
+<main><section class="card" id="stage"></section></main>
+<footer><button id="reset">처음부터 다시 하기</button></footer>
+
+<script>
+/* =========================================================
+   선생님용 설정: 아래 내용만 고치면 문항과 문장을 바꿀 수 있어요.
+   - [ ]       : 빈칸 (무엇을 써도 됨)
+   - [=왔]     : 정답이 있는 빈칸 (여러 정답은 | 로 구분: [=좋아|좋아])
+   ========================================================= */
+/* 구글 Apps Script 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으세요.
+   비워 두면 '선생님께 제출하기' 버튼이 나타나지 않아요. */
+const SUBMIT_URL = "";
+
+const MIN_CHARS = 150;               // 5단계 최소 글자 수(띄어쓰기 제외)
+const CONNECTIVES = ["그리고","그래서","하지만","그런데","그러면","그러나"];
+
+const QUESTIONS = [
+  "이름이 무엇입니까?",
+  "어느 나라에서 왔습니까? 고향은 어디입니까?",
+  "직업은 무엇입니까?",
+  "가족은 몇 명입니까?",
+  "취미나 좋아하는 것이 있습니까?",
+  "왜 한국어를 배웁니까?",
+  "한국 생활에서 특별했던 것이 있습니까?",
+  "앞으로 계획은 무엇입니까?"
+];
+
+/* 2단계: mode "all" = 모든 줄 채우기, "any" = 두 문장 중 하나만 채우면 됨 */
+const FRAMES = [
+  {lines:["안녕하세요, 저는 [ ]입니다."], mode:"all"},
+  {lines:["저는 [ ]에서 왔습니다. 고향은 [ ]입니다."], mode:"all"},
+  {lines:["저는 [ ]이고 한남대학교에서 [ ]을/를 공부합니다."], mode:"all"},
+  {lines:["가족은 [ ]명이고, [ ], [ ], [ ]이/가 있습니다."], mode:"all"},
+  {lines:["제 취미는 [ ]입니다.","저는 시간이 있을 때 [ ]는 것을 좋아합니다."], mode:"all"},
+  {lines:["[ ]을/를 위해서 한국어를 배웁니다.","[ ]을/를 좋아해서 한국어를 배웁니다."], mode:"any"},
+  {lines:["한국에서 [ ]을/를 했습니다. 정말 [ ]었/았습니다."], mode:"all"},
+  {lines:["대학을 졸업한 후에 [ ]고 싶습니다.","대학을 졸업한 후에 [ ]이/가 되고 싶습니다."], mode:"any"}
+];
+
+const PARA1 = "안녕하세요? 제 이름은 [ ]입니다. 저는 [ ]에서 왔고, 제 고향은 [ ]입니다. 지금은 한남대학교에서 [ ]을/를 공부하고 있습니다. 우리 가족은 부모님과 [ ], [ ], 그리고 저입니다. 저는 시간이 있을 때 [ ]는 것을 좋아합니다. 그리고 [ ]을/를 좋아해서 한국어를 배우기 시작했습니다. 한국에서 [ ]을/를 했는데, 정말 즐거웠습니다. 대학을 졸업한 후에는 [ ]이/가 되고 싶습니다. 그래서 지금 한국어를 열심히 공부하고 있습니다. 앞으로 잘 부탁드립니다. 감사합니다.";
+
+const PARA2 = "안녕하세요? 제 이름은 [ ]입니다. 저는 [ ]에서 [=왔]고, 제 고향은 [ ]입니다. 지금은 한남대학교에서 [ ]을/를 [=공부하고] 있습니다. 우리 가족은 부모님과 [ ], [ ], 그리고 저입니다. 저는 시간이 [=있을] 때 [ ]는 것을 [=좋아]합니다. 그리고 [ ]을/를 좋아해서 한국어를 배우기 시작했습니다. 한국에서 [ ]을/를 했는데, 정말 즐거웠습니다. 대학을 졸업한 후에는 [ ]이/가 [=되고] 싶습니다. 그래서 지금 한국어를 열심히 공부하고 있습니다. 앞으로 잘 [=부탁드립니다|부탁합니다]. 감사합니다.";
+
+const STAGES = [
+  {title:"1단계 · 질문에 답하기", short:"1. 질문"},
+  {title:"2단계 · 빈칸 채우기", short:"2. 빈칸"},
+  {title:"3단계 · 간단하게 써 봅시다 1", short:"3. 문단 1"},
+  {title:"4단계 · 간단하게 써 봅시다 2", short:"4. 문단 2"},
+  {title:"5단계 · 이제 자기소개를 써 봅시다", short:"5. 쓰기"},
+  {title:"완성!", short:"완성"}
+];
+
+/* ---------- 저장 ---------- */
+const KEY = "self-intro-writing-v2";
+let S = {stage:0, max:0, s1:[], blanks:{}, tries:{}, essay:""};
+try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ---------- 도우미 ---------- */
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = t => String(t||"").replace(/[\s.,!?~]/g,"");
+function fit(el){ el.style.width = Math.max(5, el.value.length*1.15 + 1.6) + "em"; }
+
+/* 템플릿 문장을 빈칸(input)이 들어간 HTML로 바꿈 */
+function renderTemplate(tpl, prefix){
+  let i = 0;
+  return tpl.split(/(\[[^\]]*\])/).map(part=>{
+    const m = part.match(/^\[(.*)\]$/);
+    if(!m) return esc(part);
+    const id = prefix + "_" + (i++);
+    const inner = m[1].trim();
+    const ans = inner.startsWith("=") ? inner.slice(1) : "";
+    const v = S.blanks[id] || "";
+    return `<input class="blank${ans?' target':''}" data-id="${id}" data-ans="${esc(ans)}" value="${esc(v)}" autocomplete="off" aria-label="빈칸">`;
+  }).join("");
+}
+function refPanel(open){
+  const items = QUESTIONS.map((q,i)=>`<li>${esc(q)} → <b>${esc(S.s1[i]||"")}</b></li>`).join("");
+  return `<details class="ref"${open?" open":""}><summary>1단계에서 쓴 내 답 보기</summary><ul>${items}</ul></details>`;
+}
+
+/* ---------- 화면 그리기 ---------- */
+function renderSteps(){
+  $("#steps").innerHTML = STAGES.map((s,i)=>{
+    const cls = i===S.stage ? "current" : (i<S.max || (i<=S.max && i!==S.stage) ? "done" : "");
+    return `<li><button data-go="${i}" class="${cls}" ${i>S.max?"disabled":""}>${s.short}</button></li>`;
+  }).join("");
+}
+
+function render(){
+  renderSteps();
+  const st = STAGES[S.stage];
+  let body = "";
+  if(S.stage===0){
+    body = `<p class="guide">질문을 읽고 답을 쓰세요. 모든 질문에 답해야 다음 단계로 갈 수 있어요.</p>` +
+      QUESTIONS.map((q,i)=>`<div class="q"><label for="q${i}">${i+1}. ${esc(q)}</label>
+        <input type="text" id="q${i}" data-q="${i}" value="${esc(S.s1[i]||"")}" autocomplete="off"></div>`).join("");
+  }
+  else if(S.stage===1){
+    body = `<p class="guide">1단계의 답을 보고 빈칸을 채워 문장을 만드세요. <b>“또는”</b>이 있는 문항은 두 문장 중 하나만 채워도 돼요.</p>` +
+      FRAMES.map((f,i)=>{
+        const lines = f.lines.map((l,j)=>(j>0? `<div class="alt">${f.mode==="any"?"또는":""}</div>`:"") +
+          `<div class="line">${renderTemplate(l, `f${i}_${j}`)}</div>`).join("");
+        return `<div class="q"><label>${i+1}. ${esc(QUESTIONS[i])}</label>
+          <div class="mine">내 답: ${esc(S.s1[i]||"")}</div>${lines}</div>`;
+      }).join("");
+  }
+  else if(S.stage===2){
+    body = `<p class="guide">이제 문장들이 하나의 글이 되었어요. 빈칸을 모두 채우세요.</p>` + refPanel(false) +
+      `<div class="para">${renderTemplate(PARA1,"p1")}</div>`;
+  }
+  else if(S.stage===3){
+    body = `<p class="guide">빈칸이 더 많아졌어요. 내용 빈칸과 함께 <b>문법 빈칸</b>도 채워 보세요.</p>
+      <p class="legend"><span></span>초록색 빈칸은 정답이 있는 문법 빈칸이에요.</p>` + refPanel(false) +
+      `<div class="para">${renderTemplate(PARA2,"p2")}</div>`;
+  }
+  else if(S.stage===4){
+    body = `<p class="guide">이제 빈칸 없이 나의 자기소개를 써 보세요. 띄어쓰기를 빼고 <b>${MIN_CHARS}자 이상</b> 써야 완성할 수 있어요.</p>` +
+      refPanel(false) +
+      `<details class="ref"><summary>4단계에서 완성한 글 보기</summary><p>${esc(fillPara(PARA2,"p2"))}</p></details>
+      <textarea id="essay" placeholder="안녕하세요? 제 이름은 …">${esc(S.essay)}</textarea>
+      <div class="meta"><span id="count"></span><span>‘-습니다’ 문체로 써 보세요.</span></div>
+      <ul class="check" id="checklist"></ul>`;
+  }
+  else {
+    body = `<p class="guide">수고했어요! 나의 자기소개 글이 완성되었어요.</p>
+      <div class="final" id="finalText">${esc(S.essay)}</div>
+      ${SUBMIT_URL ? `
+      <div class="submit-box">
+        <label for="subName">이름 (출석부에 있는 이름)</label>
+        <div class="submit-row">
+          <input type="text" id="subName" value="${esc(S.subName || S.s1[0] || "")}" autocomplete="off">
+          <button class="btn primary" id="submitBtn">선생님께 제출하기</button>
+        </div>
+        <p class="sub-state">${S.submittedAt ? `✔ ${esc(S.submittedAt)}에 제출했어요.` : "아직 제출하지 않았어요."}</p>
+      </div>` : ""}
+      <div class="actions">
+        <button class="btn primary" id="copyBtn">글 복사하기</button>
+        <button class="btn" onclick="window.print()">인쇄하기</button>
+      </div>`;
+  }
+
+  const last = S.stage===STAGES.length-1;
+  $("#stage").innerHTML = `<h2>${st.title}</h2>${body}
+    <p class="msg" id="msg" role="status"></p>
+    <div class="nav">
+      <button class="btn" id="prev" ${S.stage===0?"disabled":""}>← 이전 단계</button>
+      ${last?"":`<button class="btn primary" id="next">${S.stage===4?"완성하기":"다음 단계 →"}</button>`}
+    </div>`;
+
+  document.querySelectorAll(".blank").forEach(fit);
+  if(S.stage===4) updateEssay();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function fillPara(tpl, prefix){
+  let i=0;
+  return tpl.replace(/\[[^\]]*\]/g, ()=> S.blanks[`${prefix}_${i++}`] || "(   )");
+}
+
+/* ---------- 확인 ---------- */
+function msg(t, kind){ const m=$("#msg"); m.textContent=t; m.className="msg "+(kind||""); }
+function emptyInputs(sel){ return [...document.querySelectorAll(sel)].filter(el=>!el.value.trim()); }
+
+function validate(){
+  document.querySelectorAll(".missing,.wrong").forEach(el=>el.classList.remove("missing","wrong"));
+  if(S.stage===0){
+    const miss = emptyInputs("[data-q]");
+    miss.forEach(el=>el.classList.add("missing"));
+    if(miss.length){ miss[0].focus(); msg(`아직 답하지 않은 질문이 ${miss.length}개 있어요.`,"err"); return false; }
+    return true;
+  }
+  if(S.stage===1){
+    let bad = [];
+    FRAMES.forEach((f,i)=>{
+      const groups = f.lines.map((_,j)=>[...document.querySelectorAll(`[data-id^="f${i}_${j}_"]`)]);
+      const full = groups.map(g=>g.every(el=>el.value.trim()));
+      const ok = f.mode==="any" ? full.some(Boolean) : full.every(Boolean);
+      if(!ok){
+        const targets = f.mode==="any" ? groups.flat() : groups.flat().filter(el=>!el.value.trim());
+        targets.forEach(el=>{ if(!el.value.trim()) el.classList.add("missing"); });
+        bad.push(i+1);
+      }
+    });
+    if(bad.length){ msg(`${bad.join(", ")}번 문항의 빈칸을 채워 주세요.`,"err"); return false; }
+    return true;
+  }
+  if(S.stage===2 || S.stage===3){
+    const miss = emptyInputs(".blank");
+    miss.forEach(el=>el.classList.add("missing"));
+    if(miss.length){ miss[0].focus(); msg(`빈칸이 ${miss.length}개 남았어요.`,"err"); return false; }
+    if(S.stage===3){
+      let wrong = 0;
+      document.querySelectorAll(".blank.target").forEach(el=>{
+        const answers = el.dataset.ans.split("|").map(norm);
+        const id = el.dataset.id;
+        el.parentNode.querySelectorAll(`.hint[data-for="${id}"]`).forEach(h=>h.remove());
+        if(answers.includes(norm(el.value))){ el.classList.add("right"); }
+        else{
+          wrong++; el.classList.add("wrong");
+          S.tries[id] = (S.tries[id]||0)+1;
+          if(S.tries[id]>=2){
+            const a = el.dataset.ans.split("|")[0];
+            el.insertAdjacentHTML("afterend", `<span class="hint" data-for="${id}">힌트: ${esc(a[0])}${"○".repeat(a.length-1)}</span>`);
+          }
+        }
+      });
+      save();
+      if(wrong){ msg(`문법 빈칸 ${wrong}개를 다시 생각해 보세요. 두 번 틀리면 힌트가 나와요.`,"err"); return false; }
+    }
+    return true;
+  }
+  if(S.stage===4){
+    if(norm(S.essay).length < MIN_CHARS){ msg(`조금 더 써 보세요. ${MIN_CHARS}자 이상 써야 해요.`,"err"); return false; }
+    return true;
+  }
+  return true;
+}
+
+function updateEssay(){
+  const n = norm(S.essay).length;
+  $("#count").textContent = `${n} / ${MIN_CHARS}자`;
+  const used = CONNECTIVES.filter(c=>S.essay.includes(c));
+  const items = [
+    [n>=MIN_CHARS, `${MIN_CHARS}자 이상 쓰기`],
+    [used.length>=2, `연결어 2개 이상 쓰기 (${used.length?used.join(", "):"그리고, 그래서, 하지만 …"})`],
+    [/(습니다|입니다)/.test(S.essay), "‘-습니다/-입니다’ 문체 쓰기"]
+  ];
+  $("#checklist").innerHTML = items.map(([ok,t])=>`<li class="${ok?"ok":"no"}">${ok?"✔":"○"} ${esc(t)}</li>`).join("");
+}
+
+/* ---------- 제출 ---------- */
+async function submitToTeacher(btn){
+  const name = ($("#subName").value || "").trim();
+  if(!name){ $("#subName").classList.add("missing"); $("#subName").focus(); msg("이름을 써 주세요.","err"); return; }
+  if(S.submittedAt && !confirm("이미 제출했어요. 한 번 더 제출할까요?")) return;
+  S.subName = name; save();
+  const payload = {
+    name,
+    answers: QUESTIONS.map((_,i)=>S.s1[i]||""),
+    para1: fillPara(PARA1,"p1"),
+    para2: fillPara(PARA2,"p2"),
+    essay: S.essay,
+    chars: norm(S.essay).length
+  };
+  btn.disabled = true; msg("제출하고 있어요…");
+  try{
+    // text/plain + no-cors: 구글 Apps Script로 보낼 때 가장 안정적인 방식
+    await fetch(SUBMIT_URL, {method:"POST", mode:"no-cors",
+      headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload)});
+    const d = new Date();
+    S.submittedAt = `${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")}`;
+    save();
+    document.querySelector(".sub-state").textContent = `✔ ${S.submittedAt}에 제출했어요.`;
+    msg("선생님께 제출했어요!","good");
+  }catch(err){
+    msg("제출하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.","err");
+  }finally{ btn.disabled = false; }
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("input", e=>{
+  const el = e.target;
+  if(el.dataset.q!==undefined){ S.s1[+el.dataset.q] = el.value; el.classList.remove("missing"); }
+  else if(el.classList.contains("blank")){
+    S.blanks[el.dataset.id] = el.value; fit(el); el.classList.remove("missing","wrong","right");
+  }
+  else if(el.id==="essay"){ S.essay = el.value; updateEssay(); }
+  save();
+});
+document.addEventListener("click", e=>{
+  const t = e.target;
+  if(t.id==="next"){
+    if(!validate()) return;
+    S.stage++; S.max = Math.max(S.max, S.stage); save(); render();
+  } else if(t.id==="prev"){
+    S.stage--; save(); render();
+  } else if(t.dataset.go!==undefined && !t.disabled){
+    S.stage = +t.dataset.go; save(); render();
+  } else if(t.id==="copyBtn"){
+    navigator.clipboard.writeText(S.essay).then(()=>msg("복사했어요!","good"), ()=>msg("복사하지 못했어요. 글을 직접 선택해서 복사하세요.","err"));
+  } else if(t.id==="submitBtn"){
+    submitToTeacher(t);
+  } else if(t.id==="reset"){
+    if(confirm("지금까지 쓴 내용이 모두 지워져요. 처음부터 다시 할까요?")){
+      S = {stage:0, max:0, s1:[], blanks:{}, tries:{}, essay:""}; save(); render();
+    }
+  }
+});
+document.addEventListener("keydown", e=>{
+  if(e.key==="Enter" && e.target.matches("input")){
+    e.preventDefault();
+    const all = [...document.querySelectorAll("input[data-q], .blank")];
+    const nx = all[all.indexOf(e.target)+1];
+    if(nx) nx.focus(); else $("#next")?.click();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
