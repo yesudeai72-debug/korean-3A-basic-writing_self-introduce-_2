@@ -104,7 +104,7 @@
    ========================================================= */
 /* 구글 Apps Script 웹 앱 주소(…/exec)를 따옴표 안에 붙여 넣으세요.
    비워 두면 '선생님께 제출하기' 버튼이 나타나지 않아요. */
-const SUBMIT_URL = "";
+const SUBMIT_URL = "https://script.google.com/macros/s/AKfycby24EgWysRppKrLeKk3-SgpsMDy9S_GTjd6nZFY_ImA6Ycs__y-piFqHwxeCg3Y2C16Ag/exec";
 
 const MIN_CHARS = 150;               // 5단계 최소 글자 수(띄어쓰기 제외)
 const CONNECTIVES = ["그리고","그래서","하지만","그런데","그러면","그러나"];
@@ -227,10 +227,7 @@ function render(){
       <p class="who">이름: <b>${esc(S.subName||"")}</b></p>
       <div class="final" id="finalText">${esc(S.essay)}</div>
       ${SUBMIT_URL ? `<div class="submit-box" id="subBox">${subStateHTML()}</div>` : ""}
-      <div class="actions">
-        <button class="btn primary" id="copyBtn">글 복사하기</button>
-        <button class="btn" onclick="window.print()">인쇄하기</button>
-      </div>`;
+`;
   }
 
   const last = S.stage===STAGES.length-1;
@@ -382,8 +379,6 @@ document.addEventListener("click", e=>{
     S.stage--; save(); render();
   } else if(t.dataset.go!==undefined && !t.disabled){
     S.stage = +t.dataset.go; save(); render();
-  } else if(t.id==="copyBtn"){
-    navigator.clipboard.writeText(S.essay).then(()=>msg("복사했어요!","good"), ()=>msg("복사하지 못했어요. 글을 직접 선택해서 복사하세요.","err"));
   } else if(t.id==="retryBtn"){
     autoSubmit();
   } else if(t.id==="reset"){
